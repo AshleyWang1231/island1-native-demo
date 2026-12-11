@@ -48,3 +48,8 @@ body{background:#122437}
 .report-feedback{padding:2.5% 11%;font-size:clamp(15px,2.7cqw,26px)}
 .feedback-text p{font-size:clamp(12px,2cqw,20px);line-height:1.25;margin:.3em 0}
 #restart{font-size:clamp(12px,1.9cqw,19px)}
+/* Only the active bush sits in front of its smaller animal reaction. */
+.reaction{width:min(16vw,23vh);height:min(23vh,16vw);z-index:4}
+.bush.reaction-target{z-index:5}
+/* Keep decorative characters inside the playable area. */
+.peek{display:none}
