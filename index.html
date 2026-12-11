@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Island 1</title><link rel="preload" as="image" href="assets/animals/bush-illustrated.webp"><link rel="stylesheet" href="style.css"></head>
+<body><main id="stage" aria-label="Island 1 word game">
+  <div class="guide" aria-hidden="true"><div class="pet cat"></div><div class="pet dog"></div></div>
+  <div class="peek pet dog" aria-hidden="true"></div>
+  <div id="bushes"></div><div id="reactions" aria-hidden="true"></div><div id="feather" aria-hidden="true"></div>
+  <button id="listen" aria-label="Listen to the word again">🔊</button>
+  <div id="progress" aria-label="Rounds"></div><div id="clock">0:00</div>
+  <section id="cave" aria-label="Nugget cave" hidden>
+    <div class="cave-miner cave-cat" aria-hidden="true"></div><div class="cave-miner cave-dog" aria-hidden="true"></div><div class="cave-hero" aria-hidden="true"></div>
+    <div class="cave-sign">your<br><b>nuggets</b><strong id="nuggets">0</strong></div>
+    <div class="cave-message" id="cave-message"></div>
+    <button id="claim">Game report <span>❯</span></button>
+  </section>
+  <section id="report" aria-label="Game report" hidden>
+    <div class="clipboard"><div class="clip" aria-hidden="true"></div><h1>My Report</h1>
+      <div class="report-grid"><div class="report-info"><div><b>Name:</b> Visitor</div><div><b>Date:</b> <span id="report-date"></span></div><div><b>Game:</b> Cat &amp; Dog Word Game</div><div><b>Type:</b> reading</div><div><b>Word List:</b> stage_106217</div><div><b>Time Taken:</b> <span id="time"></span></div><div class="report-score"><b>Score:</b> <span id="score"></span><div class="score-bar"><i id="score-fill"></i></div></div></div>
+        <div class="missed-wrap"><h2>Missed Words:</h2><div id="missed"></div></div></div>
+      <div class="report-feedback"><div class="feedback-text"><b id="feedback-title"></b> <strong id="feedback-score"></strong><p id="feedback-message"></p></div><div class="report-pet report-cat" aria-hidden="true"></div><div class="report-pet report-dog" aria-hidden="true"></div></div>
+      <button id="restart">Play again <span>❯</span></button>
+    </div>
+  </section>
+  <button id="start" aria-label="Start game"><span>▶</span> Play</button>
+</main><script src="game-model.js"></script><script src="rewards.js"></script><script src="game.js"></script></body></html>
