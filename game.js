@@ -6,7 +6,7 @@
   const $=id=>document.getElementById(id), audio=IslandWordAudio.createWordAudio(words,Audio);
   let game,startedAt,timer,feedbackTimer,wordTimer,keyboardMode=false,selectedBush=0;
   const warmedReactions=new Set();
-  function warmReactions(state){if(navigator.connection?.saveData)return;const index=state.bushWords.indexOf(state.target),kind=state.bushAnimals[index];if(!kind||warmedReactions.has(kind))return;warmedReactions.add(kind);for(const file of [kind+'-tickle',kind==='dog'?'dog-encourage-v2':'cat-encourage']){const image=new Image();image.fetchPriority='low';image.src=`assets/animals/${file}-optimized.webp`;}}
+  function warmReactions(state){if(navigator.connection?.saveData)return;const index=state.bushWords.indexOf(state.target),kind=state.bushAnimals[index];if(!kind||warmedReactions.has(kind))return;warmedReactions.add(kind);for(const file of [kind+'-tickle',kind==='dog'?'dog-encourage-v2':'cat-encourage']){const image=new Image();image.fetchPriority='low';image.src=`assets/animals/${file}-small.webp`;}}
   const profileKey='island1-native-profile-v1';
   let profile={nuggets:0,pending:null,lastResult:null};
   try{const saved=JSON.parse(localStorage.getItem(profileKey));if(saved&&Number.isSafeInteger(saved.nuggets)&&saved.nuggets>=0)profile=saved;}catch(_){}
@@ -28,7 +28,7 @@
   $('home-nuggets').textContent=`${profile.nuggets} nuggets`;
   // Warm only the first scene while the player is choosing an island, without
   // competing with the initial page on connections that request data saving.
-  if(!navigator.connection?.saveData)setTimeout(()=>{for(const path of ['assets/scene/island-trees-v2-optimized.webp','assets/animals/bush-illustrated-optimized.webp','assets/animals/cat-acting-optimized.webp','assets/animals/dog-acting-optimized.webp']){const image=new Image();image.fetchPriority='low';image.src=path;}},1000);
+  if(!navigator.connection?.saveData)setTimeout(()=>{for(const path of ['assets/scene/island-trees-v2-optimized.webp','assets/animals/bush-illustrated-optimized.webp','assets/animals/cat-acting-small.webp','assets/animals/dog-acting-small.webp']){const image=new Image();image.fetchPriority='low';image.src=path;}},1000);
   for(let i=1;i<=10;i++){const button=document.createElement('button');button.type='button';button.className='island-card';button.disabled=i!==1;const image=document.createElement('img');image.src=`assets/course/island-${i}.png`;image.alt='';image.decoding='async';if(i>1)image.loading='lazy';const label=document.createElement('b');label.textContent=i===1?'Island 1 · Play':`Island ${i}`;button.append(image,label);if(i===1)button.addEventListener('click',()=>{if(profile.pending){profile=IslandRewards.claimReward(profile,profile.pending.id);saveProfile();}$('home').hidden=true;$('stage').hidden=false;start();});$('island-grid').append(button);}
   $('restart').addEventListener('click',start);$('listen').addEventListener('click',speak);$('claim').addEventListener('click',claim);
   $('stage').addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;keyboardMode=false;for(const button of $('bushes').children)button.classList.remove('keyboard-selected');const rect=$('stage').getBoundingClientRect();$('feather').style.left=`${event.clientX-rect.left}px`;$('feather').style.top=`${event.clientY-rect.top}px`;$('feather').style.display=game&&game.snapshot().phase!=='complete'?'block':'none';});
